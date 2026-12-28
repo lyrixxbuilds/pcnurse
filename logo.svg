@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<defs><linearGradient id="jade" x2="1" y2="1"><stop stop-color="#13C5AE"/><stop offset="0.58" stop-color="#047D87"/><stop offset="1" stop-color="#14355F"/></linearGradient></defs>
+<rect width="256" height="256" rx="58" fill="url(#jade)"/>
+<path fill="#EFFFFF" fill-rule="evenodd" d="M208.38,94.71 L213.10,109.91 L232.97,113.25 L232.97,142.75 L213.10,146.09 L208.38,161.29 L200.96,175.38 L212.66,191.79 L191.79,212.66 L175.38,200.96 L161.29,208.38 L146.09,213.10 L142.75,232.97 L113.25,232.97 L109.91,213.10 L94.71,208.38 L80.62,200.96 L64.21,212.66 L43.34,191.79 L55.04,175.38 L47.62,161.29 L42.90,146.09 L23.03,142.75 L23.03,113.25 L42.90,109.91 L47.62,94.71 L55.04,80.62 L43.34,64.21 L64.21,43.34 L80.62,55.04 L94.71,47.62 L109.91,42.90 L113.25,23.03 L142.75,23.03 L146.09,42.90 L161.29,47.62 L175.38,55.04 L191.79,43.34 L212.66,64.21 L200.96,80.62 Z M128 60 A68 68 0 0 1 128 196 A68 68 0 0 1 128 60 Z"/>
+<path fill="none" stroke="#075E6C" stroke-width="31" stroke-linecap="round" stroke-linejoin="round" d="M47 134 H91 L110 92 L135 168 L155 118 L166 134 H209"/>
+<path fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" d="M47 134 H91 L110 92 L135 168 L155 118 L166 134 H209"/>
+</svg>
