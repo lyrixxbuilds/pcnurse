@@ -97,3 +97,17 @@ html:has(#zoom[open]){overflow:hidden}
 
 
 #nTalk{position:relative}.nPlans button:disabled{opacity:.72;cursor:default}#toolGrid [data-tool="9"]{order:-1;border-color:#4c9f9b}
+
+#plans .nPlans article{--tone:#87baff}
+#plans .nPlans article:nth-child(2){--tone:#7ce5c9}
+#plans .nPlans article:last-child{--tone:#c2b6ff;background:linear-gradient(150deg,#282346,#101729);border-color:#51497e}
+#plans .nPlans strong,#plans .nPlans b{color:var(--tone)}
+#plans .nPlans b{font-size:15px;line-height:1.5}
+#plans .nFeatureList{list-style:none;flex:1;padding:17px 0 0;margin:16px 0 25px;border-top:1px solid #afc8ef26;display:grid;align-content:start;gap:13px}
+#plans .nFeatureList li{position:relative;padding-left:24px;line-height:1.48;color:#dce6f9;font-size:15px}
+#plans .nFeatureList li:before{content:'✓';position:absolute;left:0;color:var(--tone);font-weight:700}
+#plans .nPlans button{font-size:15px;min-height:54px}
+#plans .nPlanGuide{background:#111c30;border:1px solid #ffffff1a;border-radius:18px;padding:18px 22px;margin-top:20px}
+#plans .nPlanGuide summary{font-weight:600;cursor:pointer}
+#plans .nPlanGuide p{color:#c5d4ec;line-height:1.6}
+@media(min-width:821px) and (max-width:1040px){#plans .nPlans article{padding:16px}#plans .nFeatureList li{font-size:14px}}

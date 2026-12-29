@@ -38,9 +38,9 @@ function renderHud(){
 metrics.forEach((m,i)=>{let b=document.createElement('button');b.textContent=m;b.onclick=()=>{picked[i]=!picked[i];renderHud()};$('#picks').append(b)});
 document.querySelectorAll('#pos button').forEach((b,i)=>b.onclick=()=>{right=!!i;renderHud()});
 $('#alpha').oninput=renderHud;renderHud();
-const hashes={'23a06fd37f8b70ff0e3d33875cee66fef6bd0cfd5108587b1cb24809a50b9c02':'setup','8411cfa2a30cea237727e29373eef0dcefecb896eaf8d471692a414742921310':'archive','a9788af22471875fbc4a8bbd1131f8ef1de9736322cf343032ddcee7ded3e33f':'setup','0ece82e6e297a9c5d9acd7872b93051938baec741583d2e897fe0f7e783af12d':'update'};
+const hashes={'e93eacbb5e932aba043f91e0d3d7894f0efee05e09aa95fb9e7838ab29bffaac':'installer425','0e5d9b27b80b675352562f6e6753a8db6b428f4264d37bc0a31a0b8df41ada9e':'update425','23a06fd37f8b70ff0e3d33875cee66fef6bd0cfd5108587b1cb24809a50b9c02':'setup','8411cfa2a30cea237727e29373eef0dcefecb896eaf8d471692a414742921310':'archive','a9788af22471875fbc4a8bbd1131f8ef1de9736322cf343032ddcee7ded3e33f':'setup','0ece82e6e297a9c5d9acd7872b93051938baec741583d2e897fe0f7e783af12d':'update'};
 function showResult(){
- const result={archive:['✓ Інсталятор 4.2.2 збігається','✓ Installer 4.2.2 matches'],setup:['✓ Інсталятор 4.2.3 збігається','✓ Installer 4.2.3 matches'],update:['✓ Оновлення 4.2.3 збігається','✓ Update 4.2.3 matches'],bad:['Файл не збігається з жодним файлом у каталозі. Перевір версію та джерело перед запуском.','No match for any listed file. Check the version and source before running it.'],error:['Не вдалося перевірити файл. Спробуй сучасний браузер через HTTPS.','Could not verify the file. Try a modern browser over HTTPS.'],wait:['Перевіряю…','Checking…']};
+ const result={installer425:['✓ Інсталятор 4.2.5 збігається','✓ Installer 4.2.5 matches'],update425:['✓ Оновлення 4.2.5 збігається','✓ Update 4.2.5 matches'],archive:['✓ Інсталятор 4.2.2 збігається','✓ Installer 4.2.2 matches'],setup:['✓ Інсталятор 4.2.3 збігається','✓ Installer 4.2.3 matches'],update:['✓ Оновлення 4.2.3 збігається','✓ Update 4.2.3 matches'],bad:['Файл не збігається з жодним файлом у каталозі. Перевір версію та джерело перед запуском.','No match for any listed file. Check the version and source before running it.'],error:['Не вдалося перевірити файл. Спробуй сучасний браузер через HTTPS.','Could not verify the file. Try a modern browser over HTTPS.'],wait:['Перевіряю…','Checking…']};
  $('#match').textContent=result[verdict]?.[+en]||'';$('#match').classList.toggle('warn',['bad','error'].includes(verdict));
 }
 $('#choose').onclick=()=>$('#zip').click();
@@ -48,7 +48,7 @@ $('#zip').onchange=async e=>{
  let f=e.target.files[0];if(!f)return;e.target.value='';const id=++attempt;verdict='wait';showResult();
  try{
  let result='bad';
- if([1709568,2061015,995788,1725822].includes(f.size)){
+ if([1757184,1010506,1709568,2061015,995788,1725822].includes(f.size)){
  const digest=await crypto.subtle.digest('SHA-256',await f.arrayBuffer());
  const hex=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');
  result=hashes[hex]||'bad'}

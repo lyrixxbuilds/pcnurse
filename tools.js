@@ -30,7 +30,7 @@ async function refreshStats(){
  try{await fetchStats()}catch{$('#dlCount').textContent='—';$('#verCount').textContent='—'}finally{$('#reloadStats').disabled=false}
 }
 const getHelp=()=>[
- ['401 github pat token токен ключ авторизація авторизац sign in пароль invalid',tr('GitHub повертає 401','GitHub returns 401'),tr('У PC’Nurse 4.2.3 вибери «Оновлення» → «Створити токен на GitHub». Вибери лише lyrixxbuilds/Pisenurus і Contents → Read-only. Встав токен у програму. Для оновлення через сайт потрібен окремий ключ PCN-.','In 4.2.3 open Updates → Create a GitHub token. Choose only lyrixxbuilds/Pisenurus and Contents → Read-only. Enter the token in the app. Site downloads use a separate PCN- key.')],
+ ['401 github pat token токен ключ авторизація авторизац sign in пароль invalid',tr('GitHub повертає 401','GitHub returns 401'),tr('У PC’Nurse 4.2.5 вибери «Оновлення» → «Створити токен на GitHub». Вибери лише lyrixxbuilds/Pisenurus і Contents → Read-only. Встав токен у програму. Для оновлення через сайт потрібен окремий ключ PCN-.','In 4.2.5 open Updates → Create a GitHub token. Choose only lyrixxbuilds/Pisenurus and Contents → Read-only. Enter the token in the app. Site downloads use a separate PCN- key.')],
  ['fps фпс кадр гра game cs2 оверлей overlay presentmon лічильник',tr('Немає FPS в оверлеї','No FPS in the overlay'),tr('У розділі «Оверлей» увімкни FPS, перевір стан PresentMon і вибери процес гри. Спробуй віконний режим без рамки. Якщо гра обмежує оверлей, не вимикай античіт.','Enable FPS in Overlay, check PresentMon and select the game process. Try borderless mode. Leave anti-cheat enabled if the game restricts overlays.')],
  ['drivers драйвер графіка gpu відео nvidia amd intel update',tr('Як підібрати драйвер','Find the correct driver'),tr('Відкрий «Драйвери» → «Як оновити драйвер відеокарти?». Звір модель GPU й версію Windows. Для ноутбука почни зі сторінки підтримки його виробника.','Open Drivers → How to update a GPU driver. Match the GPU and Windows version. For laptops start with the notebook manufacturer’s support page.')],
  ['ram memory chrome озу пам’ять памяті пам’яті пам лаги lag зависає зависання гальмує',tr('Бракує пам’яті','Running low on memory'),tr('Відкрий «Процеси» під час уповільнення, відсортуй за пам’яттю. Збережи роботу й закрий невикористані вкладки або програми. Порівняй доступну пам’ять за хвилину.','Open Processes during the slowdown and sort by memory. Save work and close unused tabs or apps. Compare available memory a minute later.')],
@@ -123,7 +123,7 @@ function community(type){
  };
 }
 function historyLab(){
- const rows=[['4.2.3',tr('Додано діагностику PresentMon, тест мережі, керування BitLocker, пошук у бічному меню й перевірку доступу до lyrixxbuilds/Pisenurus.','PresentMon diagnostics, speed test, BitLocker, sidebar search and lyrixxbuilds/Pisenurus access checks.')],['4.2.2',tr('Черга драйверів без перезапуску програми, результати сеансу та одна необов’язкова точка відновлення.','Driver queue without app restarts, session results and an optional restore point.')],['4.2.1',tr('Оновлений список температур, пошук огляду та виправлення наборів програм.','Temperature table, overview search and fixes for software packs.')],['3.3.3',tr('Анімації карток, індикатора стану та ігрових профілів.','Animated cards, health indicator and gaming profiles.')]];
+ const rows=[['4.2.5',tr('Lite додає 3 профілі оформлення, історію за 7 днів і щотижневі звіти. Pro розширює історію до 90 днів і додає порівняння, аналіз FPS, Gaming Optimizer, AI та хмарну копію оформлення.','Lite adds three appearance presets, seven days of history and weekly reports. Pro extends history to 90 days and adds comparisons, FPS analysis, Gaming Optimizer, AI and cloud appearance backup.')],['4.2.3',tr('Додано діагностику PresentMon, тест мережі, керування BitLocker, пошук у бічному меню й перевірку доступу до lyrixxbuilds/Pisenurus.','PresentMon diagnostics, speed test, BitLocker, sidebar search and lyrixxbuilds/Pisenurus access checks.')],['4.2.2',tr('Черга драйверів без перезапуску програми, результати сеансу та одна необов’язкова точка відновлення.','Driver queue without app restarts, session results and an optional restore point.')],['4.2.1',tr('Оновлений список температур, пошук огляду та виправлення наборів програм.','Temperature table, overview search and fixes for software packs.')],['3.3.3',tr('Анімації карток, індикатора стану та ігрових профілів.','Animated cards, health indicator and gaming profiles.')]];
  mainTool.innerHTML=rows.map(([v,t],i)=>'<details '+(!i?'open':'')+'><summary>PC’Nurse '+v+'</summary><p>'+t+'</p></details>').join('')+'<a class="primary" href="#updates">'+tr('До завантажень','Go to downloads')+'</a>';
  mainTool.querySelector('a').onclick=()=>portal.close()
 }
@@ -144,10 +144,10 @@ $('#historyOpen').onclick=()=>showTool(10);
 $('#lang').addEventListener('click',toolMenu);
 $('#reloadStats').onclick=refreshStats;
 toolMenu();refreshStats();
-const shots=[15,21,8,11],zoom=$('#zoom');
+const shots=[16,26,8,21,15,11],zoom=$('#zoom');
 let currentShot=0;
-function shotName(n){return [tr('Каталог програм','Software Hub'),tr('Мережа','Network'),tr('Оверлей','Overlay'),tr('Перевірка системи','System scan')][n]}
-function imgPath(n){return root.lang+'-'+shots[n]+'.png'}
+function shotName(n){return [tr('Налаштування та підписка','Settings and subscription'),tr('Персоналізація','Appearance'),tr('Оверлей','Overlay'),tr('Мережа','Network'),tr('Каталог програм','Software Hub'),tr('Перевірка системи','Scan & repair')][n]}
+function imgPath(n){return root.lang+'-'+shots[n]+'.png?v=425release1'}
 function switchShot(n){
  currentShot=(n+shots.length)%shots.length;
  $('#shotIndex').textContent=(currentShot+1)+' / '+shots.length;
@@ -155,7 +155,7 @@ function switchShot(n){
  $('#largeShot').src=imgPath(currentShot);$('#largeShot').alt='PC’Nurse · '+shotName(currentShot)
 }
 function showShots(){
- $('#shots').innerHTML=shots.map((s,i)=>'<button data-shot="'+i+'"><img width="1248" height="702" loading="lazy" alt="" src="'+imgPath(i)+'"><span>'+shotName(i)+'<small aria-hidden="true">↗</small></span></button>').join('');
+ $('#shots').innerHTML=shots.map((s,i)=>'<button data-shot="'+i+'"><img width="1207" height="688" loading="lazy" alt="" src="'+imgPath(i)+'"><span>'+shotName(i)+'<small aria-hidden="true">↗</small></span></button>').join('');
  $('#closeShot').setAttribute('aria-label',tr('Закрити','Close'));
  $('#prevShot').setAttribute('aria-label',tr('Попередній','Previous'));
  $('#nextShot').setAttribute('aria-label',tr('Наступний','Next'));
@@ -181,12 +181,30 @@ async function nursePost(route,data,signal=AbortSignal.timeout(18000)){
 function drawPlans(){
  const box=$('#plans');
  const plans=[
- ['free','Free','0',tr('4 запитання на день','4 questions per day'),tr('Покрокова допомога та локальна довідка','Guided help and local answers')],
- ['lite','Lite','1.99',tr('10 запитань на день','10 questions per day'),tr('Звіт AI про симптоми й наступні кроки','AI report with symptoms and next steps')],
- ['pro','Pro','2.99',tr('20 запитань на день','20 questions per day'),tr('Усе з Lite та план тестування FPS в іграх','Everything in Lite plus an FPS test plan')]];
- box.innerHTML='<div class="overline">PC’Nurse AI · Stripe Test</div><h2>'+tr('Тарифи для чату','Chat plans')+'</h2><p>'+tr('Тест без реальних списань. Використовуй тільки тестові картки Stripe. Тариф можна підключити до програми. Ключ завантаження видається окремо.','No real charges. Use Stripe test cards only. Link your plan to the desktop app. Download keys are separate.')+'</p><div class="nPlans">'+plans.map(([id,name,cost,count,info])=>'<article><strong>'+name+'</strong><h3>$'+cost+' <small>USD / '+tr('міс.','mo')+'</small></h3><b>'+count+'</b><p>'+info+'</p><button data-nplan="'+id+'">'+(id==='free'||nursePlan===id?tr('Відкрити чат','Open chat'):tr('Тестувати ','Try ')+name)+' '+icon('arrow')+'</button></article>').join('')+'</div><small>'+tr('Ліміт на IP-адресу. Спільний ліміт сайту — 40 запитів на добу, до 4 за хвилину з однієї адреси. Відлік з 00:00 UTC.','Limits per IP. Shared site cap of 40 requests per day, up to 4 per minute per IP. Resets at 00:00 UTC.')+'</small><p id="planMsg" role="status"></p>';
- const desktop=document.createElement('p');
- desktop.textContent=tr('У тестовій програмі 4.2.4 Lite додає звіт HTML, Pro — ще й порівняння замірів. Базова діагностика залишається безкоштовною.','In the 4.2.4 desktop preview, Lite adds HTML reports and Pro adds comparisons. Basic diagnostics remain free.');
+ ['free','Free','0',4,[
+ tr('Моніторинг CPU, GPU, пам’яті й температур','CPU, GPU, memory and temperature monitoring'),
+ tr('Діагностика й відновлення Windows','Windows diagnostics and repair'),
+ tr('Драйвери, очищення диска й автозапуск','Drivers, disk cleanup and startup control'),
+ tr('Ігровий оверлей і каталог програм','Gaming overlay and Software Hub'),
+ tr('Покрокова допомога AI й локальна довідка','Guided AI support and local help')]],
+ ['lite','Lite','1.99',10,[
+ tr('Усе з Free','Everything in Free'),
+ tr('3 профілі оформлення з можливістю повернути попередній вигляд','3 appearance presets with undo'),
+ tr('Історія за 7 днів із записом раз на хвилину','7 days of history with one sample per minute'),
+ tr('Експорт до 60 останніх вимірювань у HTML','HTML export of up to 60 recent samples'),
+ tr('Автоматичний щотижневий HTML-звіт','Automatic weekly HTML reports'),
+ tr('Звіт AI про симптоми та наступні кроки в чаті','AI symptom report and next steps in chat')]],
+ ['pro','Pro','2.99',20,[
+ tr('Усе з Lite та історія за 90 днів','Everything in Lite and 90 days of history'),
+ tr('Порівняння двох серій по 10 вимірювань','Compare two sets of 10 readings'),
+ tr('Gaming Optimizer із порадами за навантаженням','Gaming Optimizer with load-based tips'),
+ tr('Аналіз падіння FPS та ознак тротлінгу','FPS drop and possible throttling analysis'),
+ tr('AI-аналіз показників у програмі та план тестування FPS у чаті','In-app AI sensor analysis and an FPS test plan in chat'),
+ tr('Хмарне збереження й відновлення оформлення вручну','Manual cloud backup and restore for appearance settings')]]];
+ box.innerHTML='<div class="overline">PC’Nurse 4.2.5 · Windows + AI</div><h2>'+tr('Тарифи PC’Nurse','PC’Nurse plans')+'</h2><p>'+tr('Для завантаження потрібен окремий ключ. Він не активує тариф. Оплата поки вимкнена.','Downloads require a separate key. It does not activate a plan. Payments are currently disabled.')+'</p><div class="nPlans">'+plans.map(([id,name,cost,count,features])=>'<article><strong>'+name+'</strong><h3>$'+cost+' <small>USD / '+tr('міс.','mo')+'</small></h3><b>'+tr('Запитів до AI на добу · ','Daily AI requests · ')+count+'</b><ul class="nFeatureList">'+features.map(item=>'<li>'+item+'</li>').join('')+'</ul><button data-nplan="'+id+'">'+(id==='free'||nursePlan===id?tr('Відкрити чат','Open chat'):tr('Тестувати ','Try ')+name)+' '+icon('arrow')+'</button></article>').join('')+'</div><small>'+tr('Ліміт AI залежить від IP-адреси. До 4 запитів за хвилину з однієї адреси, до 40 на добу для всього сервісу. Лічильник обнуляється о 00:00 UTC.','AI limits apply per IP. Up to 4 requests per minute per IP and 40 per day across the service. Resets at 00:00 UTC.')+'</small><p id="planMsg" role="status"></p>';
+ const desktop=document.createElement('details');
+ desktop.className='nPlanGuide';
+ desktop.innerHTML='<summary>'+tr('Як працюють історія, звіти й аналіз FPS?','How do history, reports and FPS analysis work?')+'</summary><p>'+tr('У «Налаштування → Підписка» ввімкни історію та щотижневі звіти. Заміри записуються локально під час моніторингу. Звіт за минулий тиждень з’явиться під час першого запису після неділі, якщо є дані.','In Settings → Subscription, enable history and weekly reports. Samples are recorded locally while monitoring. If data is available, the previous week’s report is generated at the first recording after Sunday.')+'</p><p>'+tr('Для вимірювання FPS увімкни оверлей із PresentMon. Аналіз залежить від датчиків і показує можливі причини. AI отримує зведені дані лише після підтвердження. Хмарна копія охоплює тільки оформлення.','Enable the overlay with PresentMon to measure FPS. Analysis depends on available sensors and suggests possible causes. AI receives a summary only after confirmation. Cloud backup covers appearance only.')+'</p>';
  box.append(desktop);
  if(nursePlan!=='free'){
  const pair=document.createElement('button');pair.className='primary';pair.textContent=tr('Підключити ПК','Link PC');box.append(pair);
@@ -222,7 +240,7 @@ async function checkNursePlan(){
  if(!badge){
  const {enabled}=await nursePost('status',{});
  if(!enabled){
-  const disabled=()=>{for(const button of document.querySelectorAll('[data-nplan=lite],[data-nplan=pro]')){button.disabled=true;button.textContent=tr('Очікує підключення Stripe','Stripe setup pending')}};
+  const disabled=()=>{for(const button of document.querySelectorAll('[data-nplan=lite],[data-nplan=pro]')){button.disabled=true;button.textContent=tr('Придбання поки недоступне','Purchases unavailable')}};
   disabled();$('#lang').addEventListener('click',disabled)
  }
  return

@@ -3,18 +3,18 @@
 <meta name="theme-color" content="#080c19"><meta name="referrer" content="no-referrer">
 <title>PC’Nurse — моніторинг та діагностика Windows</title>
 <meta name="description" content="Температури, FPS, драйвери й діагностика Windows в одній програмі PC’Nurse.">
-<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css?v=425c"><script src="app.js?v=425d" defer></script><link rel="stylesheet" href="lab.css"><script src="lab.js" defer></script><link rel="stylesheet" href="tools.css?v=425c"><script src="tools.js?v=426a" defer></script></head>
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css?v=425release1"><script src="app.js?v=425release1" defer></script><link rel="stylesheet" href="lab.css"><script src="lab.js" defer></script><link rel="stylesheet" href="tools.css?v=425release1"><script src="tools.js?v=425release1" defer></script></head>
 <body><header><div class="wrap nav"><a class="brand" href="#top"><img src="logo.svg" alt="" width="38" height="38">PC’Nurse</a>
 <nav id="menu"><a href="#screenshots" data-en="Screenshots">Скріншоти</a><a href="#preview" data-en="Playground">Playground</a><a href="#hub" data-en="Tools">Інструменти</a><a href="#plans" data-en="Plans">Тарифи</a><a href="#updates" data-en="Downloads">Завантаження</a><a href="#contact" data-en="Contact">Контакти</a></nav>
 <div class="tools"><button id="lang" aria-label="Switch language"><i data-i="globe"></i><span>UA</span><i data-i="down"></i></button><a class="small" href="#updates"><i data-i="download"></i><span data-en="Download">Завантажити</span></a><button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню"><i data-i="menu"></i></button></div></div></header>
 <main id="top"><div class="sky"><svg id="waves" viewBox="0 0 1600 690" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="t"><stop stop-color="#20dcca"/><stop offset=".45" stop-color="#487bf1"/><stop offset="1" stop-color="#a26bff"/></linearGradient></defs></svg></div>
 <section class="wrap hero">
-<div class="copy"><a href="#updates" class="pill"><b></b><span data-en="New version">Нова версія</span> <strong>4.2.3</strong><i data-i="arrow"></i></a>
+<div class="copy"><a href="#updates" class="pill"><b></b><span data-en="New version">Нова версія</span> <strong>4.2.5</strong><i data-i="arrow"></i></a>
 <h1><span data-en="Your PC,">Твій ПК</span><br><em data-en="in control.">під контролем.</em></h1>
 <p data-en="Monitor temperatures, track FPS and diagnose Windows issues. PC’Nurse shows what’s slowing you down and what to do next.">Стеж за температурою, FPS і станом Windows. PC’Nurse покаже, що сповільнює комп’ютер і як це виправити.</p>
 <div class="actions"><a class="primary" href="#updates"><i data-i="download"></i><span data-en="Download PC’Nurse">Завантажити PC’Nurse</span></a><a class="secondary" href="#preview"><i data-i="play"></i><span data-en="Playground">Playground</span></a></div>
 <div class="req"><i data-i="win"></i> Windows 10 / 11 <span>·</span> x64 <span>·</span> <i data-i="key"></i><span data-en="Access key required">Доступ за ключем</span></div></div>
-<div class="visual" id="visual"><div id="window"><div class="titlebar"><img src="logo.svg" width="23" height="23" alt="">PC’Nurse <small>4.2.3</small><div class="windowIcons">—　 □　 ×</div></div>
+<div class="visual" id="visual"><div id="window"><div class="titlebar"><img src="logo.svg" width="23" height="23" alt="">PC’Nurse <small>4.2.5</small><div class="windowIcons">—　 □　 ×</div></div>
 <div class="dash"><aside aria-hidden="true"><i data-i="dashboard"></i><i data-i="pulse"></i><i data-i="cpu"></i><i data-i="game"></i><i data-i="disk"></i><i data-i="gear"></i></aside>
 <div class="dashbody"><div class="overview"><strong data-en="Overview">Огляд</strong><span class="live"><b></b><span data-en="Demo">Демо</span></span></div>
 <div class="health"><div class="gauge"><svg viewBox="0 0 124 124" aria-hidden="true"><circle cx="62" cy="62" r="53" fill="none" stroke="#34415d" stroke-width="10"/><g id="arcs"></g></svg><strong>96<small>%</small></strong></div>
@@ -32,16 +32,16 @@
 <button id="shortcut"><img src="logo.svg" width="50" height="50" alt="">PC’Nurse</button>
 <div id="welcome"><span>PC’Nurse Playground</span><h3 data-en="Try the app on a virtual desktop">Спробуй програму на віртуальному робочому столі</h3><p data-en="Simulated readings. Nothing on your device is scanned or changed.">Показники змодельовано. Твій пристрій не сканується, налаштування не змінюються.</p><button class="primary" id="boot"><i data-i="play"></i><span data-en="Launch demo">Запустити демо</span></button></div>
 <div id="sim" hidden>
-<div class="simTitle"><img src="logo.svg" width="24" height="24" alt=""> PC’Nurse <small>4.2.3 · DEMO</small><button id="mini">−</button><button id="maxi">□</button><button id="quit">×</button></div>
+<div class="simTitle"><img src="logo.svg" width="24" height="24" alt=""> PC’Nurse <small>4.2.5 · DEMO</small><button id="mini">−</button><button id="maxi">□</button><button id="quit">×</button></div>
 <div class="simMain"><div id="simTabs"></div><div id="simBody" tabindex="-1"></div></div>
 <div id="splash" hidden><svg viewBox="0 0 280 90"><path d="M5 47H85L104 18 136 80 165 6 188 47H275" pathLength="1"/></svg><img src="logo.svg" width="68" height="68" alt=""></div>
 </div>
 <div id="dock"><i data-i="win"></i><button id="task" aria-label="PC’Nurse"><img src="logo.svg" alt="" width="30" height="30"></button><time></time></div></div>
 <div class="demo"><div><div id="tabs"></div><p id="explain"></p><small data-en="Simulated data. The site does not scan your computer.">Дані для прикладу. Сайт не сканує твій комп’ютер.</small></div><div id="chart"></div></div></section>
 <section class="wrap block" id="screenshots">
-<div class="overline">PC’Nurse 4.2.3 · Windows</div>
+<div class="overline">PC’Nurse 4.2.5 · Windows</div>
 <h2 data-en="Screenshots">Скріншоти</h2>
-<div id="shots"></div>
+<p data-en="Select a screenshot to enlarge it. Use the arrow keys to browse all six views.">Натисни на знімок, щоб збільшити його. Перегортай усі шість екранів стрілками.</p><div id="shots"></div>
 <dialog id="zoom" aria-labelledby="shotTitle"><div class="toolHead"><h3 id="shotTitle"></h3><button id="closeShot">×</button></div><img id="largeShot" alt=""><div id="stepShots"><button id="prevShot">←</button><span aria-live="polite" id="shotIndex"></span><button id="nextShot">→</button></div></dialog>
 </section>
 <section class="wrap block" id="studio">
@@ -85,11 +85,11 @@
 </section>
 <dialog id="toolDialog" aria-labelledby="toolName"><div class="toolHead"><h3 id="toolName"></h3><button id="dismiss">×</button></div><div id="toolMain"></div></dialog>
 <section id="plans" class="wrap block"></section>
-<section id="updates" class="wrap block"><div class="overline" data-en="Release 4.2.3">Версія 4.2.3</div><h2 data-en="Get PC’Nurse for Windows">Завантаж PC’Nurse для Windows</h2>
-<p class="news" data-en="New in 4.2.3 — internet speed test, fan readings on supported devices, BitLocker controls and a catalog of 123 apps.">У 4.2.3 з’явилися тест швидкості інтернету, показники вентиляторів на сумісних пристроях, керування BitLocker і каталог зі 123 програм.</p>
+<section id="updates" class="wrap block"><div class="overline" data-en="Release 4.2.5">Версія 4.2.5</div><h2 data-en="Get PC’Nurse for Windows">Завантаж PC’Nurse для Windows</h2>
+<p class="news" data-en="New in 4.2.5 · Save appearance presets, review weekly reports and investigate FPS drops. Find the new tools in Settings → Subscription.">Нове у 4.2.5 · Зберігай профілі оформлення, переглядай щотижневі звіти та досліджуй падіння FPS. Нові інструменти доступні в «Налаштування → Підписка».</p>
 <div class="packages">
-<article><div class="tagline"><i data-i="win"></i>Windows 10 / 11 · x64</div><h3 data-en="First install">Перше встановлення</h3><p data-en="Download PCNurse-Setup.exe and run it. No extraction needed.">Завантаж PCNurse-Setup.exe і запусти його. Розпаковувати нічого не потрібно.</p><a class="primary get" href="#access"><i data-i="download"></i><span data-en="Installer · EXE · 1.63 MiB">Інсталятор · EXE · 1,63 МіБ</span></a></article>
-<article><div class="tagline"><i data-i="shield"></i><span data-en="Signed update">Підписане оновлення</span></div><h3 data-en="Already using PC’Nurse?">Уже маєш PC’Nurse?</h3><p data-en="Open Updates → From file, then select PCNurse-Update.zip without extracting it. This also works if GitHub returns 401.">У програмі відкрий «Оновлення» → «З файлу» й вибери PCNurse-Update.zip без розпакування. Цей спосіб працює і при помилці GitHub 401.</p><a class="primary get" data-package="update" href="#access"><i data-i="download"></i><span data-en="Update · 0.95 MiB">Оновлення · 0,95 МіБ</span></a></article></div>
+<article><div class="tagline"><i data-i="win"></i>Windows 10 / 11 · x64</div><h3 data-en="First install">Перше встановлення</h3><p data-en="Download PCNurse-Setup.exe and run it. No extraction needed.">Завантаж PCNurse-Setup.exe і запусти його. Розпаковувати нічого не потрібно.</p><a class="primary get" href="#access"><i data-i="download"></i><span data-en="Installer · EXE · 1.68 MiB">Інсталятор · EXE · 1,68 МіБ</span></a></article>
+<article><div class="tagline"><i data-i="shield"></i><span data-en="Signed update">Підписане оновлення</span></div><h3 data-en="Already using PC’Nurse?">Уже маєш PC’Nurse?</h3><p data-en="Open Updates → From file, then select PCNurse-Update.zip without extracting it. This also works if GitHub returns 401.">У програмі відкрий «Оновлення» → «З файлу» й вибери PCNurse-Update.zip без розпакування. Цей спосіб працює і при помилці GitHub 401.</p><a class="primary get" data-package="update" href="#access"><i data-i="download"></i><span data-en="Update · 0.96 MiB">Оновлення · 0,96 МіБ</span></a></article></div>
 <div class="historyButtons"><a href="#contact" data-en="Need a key? Contact me →">Потрібен ключ? Зв’язатися зі мною →</a><button id="historyOpen" data-en="Release history →">Історія версій →</button><a id="oldDownload" hidden data-en="Archive · 4.2.2 installer ↓">Архів · Інсталятор 4.2.2 ↓</a></div>
 <div class="proof"><i data-i="key"></i><div><h3 data-en="Check your file">Перевір свій файл</h3><p id="hint" data-en="Compare your file with the download catalog using SHA-256. Your file stays on this device.">Браузер звірить файл з файлами каталогу за SHA-256. Файл залишиться на твоєму пристрої.</p><strong id="match" role="status"></strong></div><button id="choose" data-en="Choose EXE / ZIP">Вибрати EXE / ZIP</button><input type="file" id="zip" accept=".exe,.zip" hidden></div></section>
 <section class="wrap block" id="contact">
