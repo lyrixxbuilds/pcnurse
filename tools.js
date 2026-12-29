@@ -184,7 +184,23 @@ function drawPlans(){
  ['free','Free','0',tr('4 запитання на день','4 questions per day'),tr('Покрокова допомога та локальна довідка','Guided help and local answers')],
  ['lite','Lite','1.99',tr('10 запитань на день','10 questions per day'),tr('Звіт AI про симптоми й наступні кроки','AI report with symptoms and next steps')],
  ['pro','Pro','2.99',tr('20 запитань на день','20 questions per day'),tr('Усе з Lite та план тестування FPS в іграх','Everything in Lite plus an FPS test plan')]];
- box.innerHTML='<div class="overline">PC’Nurse AI · Stripe Test</div><h2>'+tr('Тарифи для чату','Chat plans')+'</h2><p>'+tr('Тест без реальних списань. Використовуй тільки тестові картки Stripe. Тариф діє в цьому браузері й не видає ключ до програми.','No real charges. Use Stripe test cards only. Plans apply in this browser and do not issue software keys.')+'</p><div class="nPlans">'+plans.map(([id,name,cost,count,info])=>'<article><strong>'+name+'</strong><h3>$'+cost+' <small>USD / '+tr('міс.','mo')+'</small></h3><b>'+count+'</b><p>'+info+'</p><button data-nplan="'+id+'">'+(id==='free'||nursePlan===id?tr('Відкрити чат','Open chat'):tr('Тестувати ','Try ')+name)+' '+icon('arrow')+'</button></article>').join('')+'</div><small>'+tr('Ліміт на IP-адресу. Спільний ліміт сайту — 40 запитів на добу, до 4 за хвилину з однієї адреси. Відлік з 00:00 UTC.','Limits per IP. Shared site cap of 40 requests per day, up to 4 per minute per IP. Resets at 00:00 UTC.')+'</small><p id="planMsg" role="status"></p>';
+ box.innerHTML='<div class="overline">PC’Nurse AI · Stripe Test</div><h2>'+tr('Тарифи для чату','Chat plans')+'</h2><p>'+tr('Тест без реальних списань. Використовуй тільки тестові картки Stripe. Тариф можна підключити до програми. Ключ завантаження видається окремо.','No real charges. Use Stripe test cards only. Link your plan to the desktop app. Download keys are separate.')+'</p><div class="nPlans">'+plans.map(([id,name,cost,count,info])=>'<article><strong>'+name+'</strong><h3>$'+cost+' <small>USD / '+tr('міс.','mo')+'</small></h3><b>'+count+'</b><p>'+info+'</p><button data-nplan="'+id+'">'+(id==='free'||nursePlan===id?tr('Відкрити чат','Open chat'):tr('Тестувати ','Try ')+name)+' '+icon('arrow')+'</button></article>').join('')+'</div><small>'+tr('Ліміт на IP-адресу. Спільний ліміт сайту — 40 запитів на добу, до 4 за хвилину з однієї адреси. Відлік з 00:00 UTC.','Limits per IP. Shared site cap of 40 requests per day, up to 4 per minute per IP. Resets at 00:00 UTC.')+'</small><p id="planMsg" role="status"></p>';
+ const desktop=document.createElement('p');
+ desktop.textContent=tr('У тестовій програмі 4.2.4 Lite додає звіт HTML, Pro — ще й порівняння замірів. Базова діагностика залишається безкоштовною.','In the 4.2.4 desktop preview, Lite adds HTML reports and Pro adds comparisons. Basic diagnostics remain free.');
+ box.append(desktop);
+ if(nursePlan!=='free'){
+ const pair=document.createElement('button');pair.className='primary';pair.textContent=tr('Підключити ПК','Link PC');box.append(pair);
+ pair.onclick=async()=>{
+ pair.disabled=true;const msg=$('#planMsg');
+ try{
+ const result=await nursePost('pair',{badge:nurseBadge});
+ msg.textContent=tr('Налаштування → Підписка. Не передавай код іншим. Діє 5 хвилин. ','Settings → Subscription. Never share this code. Expires in 5 minutes. ');
+ const field=document.createElement('input');field.readOnly=true;field.value=result.code;field.onclick=()=>field.select();msg.append(field);field.select();
+ setTimeout(()=>{if(msg.contains(field))msg.replaceChildren()},300000)
+ }catch{msg.textContent=tr('Не вдалося створити код.','Could not create code.')}
+ finally{pair.disabled=false}
+ }
+ }
  box.onclick=async e=>{
  const b=e.target.closest('[data-nplan]');if(!b)return;
  const plan=b.dataset.nplan;
@@ -234,7 +250,7 @@ function startChat(){
  $('#nForm').onsubmit=async e=>{
  e.preventDefault();if(controller){controller.abort();return}
  const question=input.value.trim();if(!question)return;
- if(/github_pat_|gh[pousr]_|sk[-_]|PCN-[a-z0-9]{4}|(?:\d{6}[- ]){5}|bearer\s+\S+|(?:password|пароль|token|токен|api[_ -]?key)\s*[:=]\s*\S+|[\w.+-]+@[\w.-]+\.[a-z]{2,}|[a-z]:[\\/]users[\\/][^\\/\s]+/i.test(question)){state.textContent=tr('Прибери ключі та особисті дані.','Remove keys and personal details.');return}
+ if(/[a-f0-9]{32}|cs_test_|github_pat_|gh[pousr]_|sk[-_]|PCN-[a-z0-9]{4}|(?:\d{6}[- ]){5}|bearer\s+\S+|(?:password|пароль|token|токен|api[_ -]?key)\s*[:=]\s*\S+|[\w.+-]+@[\w.-]+\.[a-z]{2,}|[a-z]:[\\/]users[\\/][^\\/\s]+/i.test(question)){state.textContent=tr('Прибери ключі та особисті дані.','Remove keys and personal details.');return}
  const c=controller=new AbortController(),timer=setTimeout(()=>c.abort(),45000);
  const mine=line(question,'nMe');input.value='';hints.hidden=true;input.disabled=mode.disabled=true;btn.textContent=tr('Зупинити','Stop');state.textContent=tr('Готую відповідь…','Preparing an answer…');
  try{
