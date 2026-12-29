@@ -3,16 +3,16 @@
 <meta name="theme-color" content="#080c19"><meta name="referrer" content="no-referrer">
 <title>PC’Nurse — моніторинг та діагностика Windows</title>
 <meta name="description" content="Температури, FPS, драйвери й діагностика Windows в одній програмі PC’Nurse.">
-<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css?v=423"><script src="app.js?v=423" defer></script></head>
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css?v=424a"><script src="app.js?v=424a" defer></script><link rel="stylesheet" href="lab.css"><script src="lab.js" defer></script></head>
 <body><header><div class="wrap nav"><a class="brand" href="#top"><img src="logo.svg" alt="" width="38" height="38">PC’Nurse</a>
-<nav id="menu"><a href="#features" data-en="Features">Можливості</a><a href="#preview" data-en="Preview">Демонстрація</a><a href="#studio" data-en="Overlay">Оверлей</a><a href="#updates" data-en="Downloads">Завантаження</a><a href="#faq">FAQ</a></nav>
+<nav id="menu"><a href="#features" data-en="Features">Можливості</a><a href="#preview" data-en="Playground">Playground</a><a href="#studio" data-en="Overlay">Оверлей</a><a href="#updates" data-en="Downloads">Завантаження</a><a href="#faq">FAQ</a></nav>
 <div class="tools"><button id="lang" aria-label="Switch language"><i data-i="globe"></i><span>UA</span><i data-i="down"></i></button><a class="small" href="#updates"><i data-i="download"></i><span data-en="Download">Завантажити</span></a><button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню"><i data-i="menu"></i></button></div></div></header>
 <main id="top"><div class="sky"><svg id="waves" viewBox="0 0 1600 690" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="t"><stop stop-color="#20dcca"/><stop offset=".45" stop-color="#487bf1"/><stop offset="1" stop-color="#a26bff"/></linearGradient></defs></svg></div>
 <section class="wrap hero">
 <div class="copy"><a href="#updates" class="pill"><b></b><span data-en="New version">Нова версія</span> <strong>4.2.3</strong><i data-i="arrow"></i></a>
 <h1><span data-en="Your PC,">Твій ПК</span><br><em data-en="in control.">під контролем.</em></h1>
 <p data-en="Monitor temperatures, track FPS and diagnose Windows issues. PC’Nurse shows what’s slowing you down and what to do next.">Стеж за температурою, FPS і станом Windows. PC’Nurse покаже, що сповільнює комп’ютер і як це виправити.</p>
-<div class="actions"><a class="primary" href="#updates"><i data-i="download"></i><span data-en="Download PC’Nurse">Завантажити PC’Nurse</span></a><a class="secondary" href="#preview"><i data-i="play"></i><span data-en="View demo">Демо</span></a></div>
+<div class="actions"><a class="primary" href="#updates"><i data-i="download"></i><span data-en="Download PC’Nurse">Завантажити PC’Nurse</span></a><a class="secondary" href="#preview"><i data-i="play"></i><span data-en="Playground">Playground</span></a></div>
 <div class="req"><i data-i="win"></i> Windows 10 / 11 <span>·</span> x64 <span>·</span> <i data-i="key"></i><span data-en="Access key required">Доступ за ключем</span></div></div>
 <div class="visual" id="visual"><div id="window"><div class="titlebar"><img src="logo.svg" width="23" height="23" alt="">PC’Nurse <small>4.2.3</small><div class="windowIcons">—　 □　 ×</div></div>
 <div class="dash"><aside aria-hidden="true"><i data-i="dashboard"></i><i data-i="pulse"></i><i data-i="cpu"></i><i data-i="game"></i><i data-i="disk"></i><i data-i="gear"></i></aside>
@@ -27,6 +27,16 @@
 <article><i data-i="shield"></i><h3 data-en="Windows diagnostics">Діагностика Windows</h3><p data-en="Check system files, review crashes and queue driver updates from Windows Update.">Перевіряй системні файли, аналізуй збої та оновлюй драйвери з Windows Update.</p></article>
 </div></section>
 <section class="wrap block" id="preview"><div class="overline" data-en="Interactive demo">Інтерактивна демонстрація</div><h2 data-en="Explore PC’Nurse">Спробуй PC’Nurse</h2>
+<div id="desk">
+<div class="aurora" aria-hidden="true"><div></div><div></div><div></div></div>
+<button id="shortcut"><img src="logo.svg" width="50" height="50" alt="">PC’Nurse</button>
+<div id="welcome"><span>PC’Nurse Playground</span><h3 data-en="Try the app on a virtual desktop">Спробуй програму на віртуальному робочому столі</h3><p data-en="Simulated readings. Nothing on your device is scanned or changed.">Показники змодельовано. Твій пристрій не сканується, налаштування не змінюються.</p><button class="primary" id="boot"><i data-i="play"></i><span data-en="Launch demo">Запустити демо</span></button></div>
+<div id="sim" hidden>
+<div class="simTitle"><img src="logo.svg" width="24" height="24" alt=""> PC’Nurse <small>4.2.3 · DEMO</small><button id="mini">−</button><button id="maxi">□</button><button id="quit">×</button></div>
+<div class="simMain"><div id="simTabs"></div><div id="simBody" tabindex="-1"></div></div>
+<div id="splash" hidden><svg viewBox="0 0 280 90"><path d="M5 47H85L104 18 136 80 165 6 188 47H275" pathLength="1"/></svg><img src="logo.svg" width="68" height="68" alt=""></div>
+</div>
+<div id="dock"><i data-i="win"></i><button id="task" aria-label="PC’Nurse"><img src="logo.svg" alt="" width="30" height="30"></button><time></time></div></div>
 <div class="demo"><div><div id="tabs"></div><p id="explain"></p><small data-en="Simulated data. The site does not scan your computer.">Дані для прикладу. Сайт не сканує твій комп’ютер.</small></div><div id="chart"></div></div></section>
 <section class="wrap block" id="studio">
 <div class="overline" data-en="Overlay studio">Конструктор оверлею</div>
@@ -55,7 +65,7 @@
 <g id="pines"></g></svg>
 <div id="hud"></div><span class="sample" data-en="Simulated gameplay">Імітація гри</span></div>
 <div class="tune"><h3 data-en="What should stay in view?">Що показувати в грі?</h3>
-<div id="picks"></div>
+<div id="presets"><button>CS2</button><button>Forza</button><button data-en="Minimal">Мінімум</button></div><div id="picks"></div>
 <label for="alpha"><span data-en="Background opacity">Непрозорість фону</span><output id="opacity"></output></label>
 <input type="range" id="alpha" min="10" max="100" step="5" value="70">
 <div id="pos"><button aria-pressed="true" data-en="Top left">Ліворуч</button><button aria-pressed="false" data-en="Top right">Праворуч</button></div>
