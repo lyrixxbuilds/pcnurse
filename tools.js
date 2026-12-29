@@ -11,7 +11,7 @@ const labels=()=>[
  ['shield',tr('Центр допомоги','Support center'),tr('Інструкції та коди помилок','Guides and error codes')],
  ['key',tr('Мій ключ','License center'),tr('Перевір доступ до завантажень','Check your download access')],
  ['cpu',tr('Повідомити про збій','Report a bug'),tr('Надішли опис автору','Send a report to the developer')],
- ['pulse','PC’Nurse AI',tr('Локальний пошук відповіді','Local answer finder')],
+ ['pulse','PC’Nurse AI',tr('Запитай про проблему з ПК','Ask about a PC issue')],
  ['download',tr('Історія версій','Changelog'),tr('Зміни та попередні випуски','Changes and previous releases')]
 ];
 function toolMenu(){
@@ -35,7 +35,7 @@ const getHelp=()=>[
  ['drivers драйвер графіка gpu відео nvidia amd intel update',tr('Як підібрати драйвер','Find the correct driver'),tr('Відкрий «Драйвери» → «Як оновити драйвер відеокарти?». Звір модель GPU й версію Windows. Для ноутбука почни зі сторінки підтримки його виробника.','Open Drivers → How to update a GPU driver. Match the GPU and Windows version. For laptops start with the notebook manufacturer’s support page.')],
  ['ram memory chrome озу пам’ять памяті пам’яті пам лаги lag зависає зависання гальмує',tr('Бракує пам’яті','Running low on memory'),tr('Відкрий «Процеси» під час уповільнення, відсортуй за пам’яттю. Збережи роботу й закрий невикористані вкладки або програми. Порівняй доступну пам’ять за хвилину.','Open Processes during the slowdown and sort by memory. Save work and close unused tabs or apps. Compare available memory a minute later.')],
  ['fan fans вентилятори вентилятор температура гріється шум overheating hot cooling тепло тротлінг',tr('Температура й вентилятори','Temperatures and fans'),tr('Перевір оберти у «Вентиляторах». Якщо повзунок відсутній, драйвер може підтримувати лише читання. Зупини гру при перегріванні й перевір, чи відкриті вентиляційні отвори.','Check RPM in Fans. Missing sliders may indicate read-only support. Stop gaming if the device overheats and check the vents.')],
- ['zip setup update install інсталятор архів встановити оновити завантажити 403',tr('Як відкрити ZIP','How to use the ZIP'),tr('Звір ZIP у розділі завантажень. Інсталятор розпакуй. Для PCNurse-Update.zip вибери «Оновлення» → «З файлу» без розпакування. Ключ сайту перевіряється у «Мій ключ».','Check the ZIP in Downloads. Extract the setup package. For PCNurse-Update.zip use Updates → From file without extracting. Check your website key in License center.')],
+ ['zip setup update install інсталятор архів встановити оновити завантажити 403',tr('Як відкрити ZIP','How to use the ZIP'),tr('Звір файл у розділі завантажень. Запусти PCNurse-Setup.exe. Для PCNurse-Update.zip вибери «Оновлення» → «З файлу» без розпакування. Ключ сайту перевіряється у «Мій ключ».','Check the file in Downloads. Run PCNurse-Setup.exe. For PCNurse-Update.zip use Updates → From file without extracting. Check your website key in License center.')],
  ['network internet ping wifi інтернет пінг мережа швидкість wi-fi',tr('Високий пінг','High ping'),tr('Призупини великі завантаження, повтори тест поряд із роутером і через кабель. Порівняй затримку до одного сервера в однакових умовах.','Pause large downloads, repeat near the router and over Ethernet. Compare latency to the same server under similar conditions.')],
  ['startup slow boot автозапуск повільно запуск вмикається',tr('Повільний запуск Windows','Slow Windows startup'),tr('У «Автозапуску» запиши поточні параметри. Залиш захист і потрібні драйвери. Вимкни одну необов’язкову програму й порівняй наступний вхід.','Record your Startup settings. Keep protection and required drivers enabled. Turn off one optional app and compare your next sign-in.')]
 ];
@@ -105,7 +105,7 @@ function speed(){
 function community(type){
  const action=['vote','status','bug'][type];
  const topics=[tr('Перенесення теми з сайту в програму','Import web themes into the app'),tr('Порівняння двох звітів ПК','Compare two PC reports'),tr('Профілі оверлею від спільноти','Community HUD profiles')];
- const intro=[tr('Один голос на ключ сайту. Повторний вибір змінить голос. Це пропозиції без визначеної дати випуску.','One vote per site key. Vote again to change it. These ideas have no scheduled date.'),tr('Перевірка доступу до ZIP без завантаження.','Check your ZIP access without downloading.'),tr('Опиши помилку й кроки для повторення. Текст побачить власник сайту. Без імен, посилань, ключів чи журналів. Видалення після закриття звернення або приблизно через 30 днів.','Describe the problem and reproduction steps. The site owner can read your report. Omit names, links, keys and logs. Reports are deleted when closed or after about 30 days.')][type];
+ const intro=[tr('Один голос на ключ сайту. Повторний вибір змінить голос. Це пропозиції без визначеної дати випуску.','One vote per site key. Vote again to change it. These ideas have no scheduled date.'),tr('Перевірка доступу до файлів без завантаження.','Check your access without downloading.'),tr('Опиши помилку й кроки для повторення. Текст побачить власник сайту. Без імен, посилань, ключів чи журналів. Видалення після закриття звернення або приблизно через 30 днів.','Describe the problem and reproduction steps. The site owner can read your report. Omit names, links, keys and logs. Reports are deleted when closed or after about 30 days.')][type];
  mainTool.innerHTML='<p>'+intro+'</p><form id="sendLab" autocomplete="off">'+(type===0?topics.map((t,i)=>'<label class="ballot"><input type="radio" required name="idea" value="'+i+'">'+t+'<output>—</output></label>').join(''):type===2?'<textarea required name="body" minlength="12" maxlength="600" placeholder="'+tr('Опис, 12–600 символів','Description, 12–600 characters')+'" aria-label="'+tr('Опис','Description')+'"></textarea>':'')+'<label>'+tr('Ключ сайту PCN- · без токенів GitHub','PCN- website key only · no GitHub tokens')+'<input required type="password" name="key" autocomplete="off" placeholder="PCN-…" maxlength="36" pattern="[Pp][Cc][Nn]-[a-fA-F0-9]{32}"></label><small>'+tr('Ключ перевіряє сервіс PC’Nurse на Cloudflare.','The PC’Nurse service on Cloudflare checks the key.')+'</small><button class="primary">'+[tr('Голосувати','Vote'),tr('Перевірити','Check'),tr('Надіслати звіт','Send report')][type]+'</button></form><p role="status" id="response"></p>';
  const f=$('#sendLab'),msg=$('#response'),submit=f.querySelector('button');
  async function votes(){try{let data=await fetchStats();f.querySelectorAll('output').forEach((o,i)=>o.textContent=data.votes.find(v=>v.idea===i)?.n||0)}catch{}}
@@ -117,7 +117,7 @@ function community(type){
    const r=await fetch(access+'/community',{method:'POST',body:form,credentials:'omit',redirect:'error',signal:AbortSignal.timeout(15000)});
    if(!r.ok){msg.textContent=r.status===403?tr('Ключ неактивний або не підходить.','Inactive or invalid key.'):r.status===429?tr('Ліміт спроб. Повтори пізніше.','Rate limit. Try later.'):tr('Перевір формат ключа або прибери посилання й приватні дані.','Check your key or remove links and personal data.');return}
    const res=await r.json();
-   msg.textContent=type===0?tr('Голос збережено','Vote recorded'):type===1?tr('Активний · Видано ','Active · Issued ')+new Date(res.issued).toLocaleDateString(root.lang)+' · ZIP × '+res.hits:tr('Звернення прийнято · #','Report received · #')+res.id;
+   msg.textContent=type===0?tr('Голос збережено','Vote recorded'):type===1?tr('Активний · Видано ','Active · Issued ')+new Date(res.issued).toLocaleDateString(root.lang)+' · ↓ × '+res.hits:tr('Звернення прийнято · #','Report received · #')+res.id;
    if(type===0)votes();if(type===2)f.reset()
   }catch{msg.textContent=tr('Сервіс недоступний. Спробуй пізніше.','Service unavailable. Try later.')}finally{submit.disabled=false}
  };
@@ -133,7 +133,7 @@ function showTool(n){
   pageLab=4;if(sim.hidden)openLab();else redrawLab();desk.scrollIntoView({block:'center'});return;
  }
  opened=n;$('#toolName').textContent=labels()[n][1];
- if(n===0||n===2)quiz(n===0);if(n===1)speed();if(n===5)community(0);if(n===6||n===9)support(n===9);
+ if(n===0||n===2)quiz(n===0);if(n===1)speed();if(n===5)community(0);if(n===6)support(false);if(n===9)startChat();
  if(n===7||n===8)community(n-6);if(n===10)historyLab();
  portal.showModal();portal.scrollTop=0;
 }
@@ -169,3 +169,86 @@ let touchStart;
 zoom.ontouchstart=e=>{touchStart=e.touches.length===1?e.touches[0].clientX:null};
 zoom.ontouchend=e=>{if(touchStart!=null&&e.changedTouches.length===1&&Math.abs(e.changedTouches[0].clientX-touchStart)>65)switchShot(currentShot+(e.changedTouches[0].clientX<touchStart?1:-1));touchStart=null};
 $('#lang').addEventListener('click',showShots);showShots();
+
+const nurseEndpoint='https://pcnurse-ai.pcnurse-access.workers.dev/';
+let nursePlan='free',nurseBadge=null;
+try{nurseBadge=JSON.parse(localStorage.nurseTest||'null')}catch{}
+async function nursePost(route,data,signal=AbortSignal.timeout(18000)){
+ const r=await fetch(nurseEndpoint+route,{method:'POST',credentials:'omit',redirect:'error',signal,
+ headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(data)});
+ const v=await r.json();if(!r.ok)throw Error(v.error);return v
+}
+function drawPlans(){
+ const box=$('#plans');
+ const plans=[
+ ['free','Free','0',tr('4 запитання на день','4 questions per day'),tr('Покрокова допомога та локальна довідка','Guided help and local answers')],
+ ['lite','Lite','1.99',tr('10 запитань на день','10 questions per day'),tr('Звіт AI про симптоми й наступні кроки','AI report with symptoms and next steps')],
+ ['pro','Pro','2.99',tr('20 запитань на день','20 questions per day'),tr('Усе з Lite та план тестування FPS в іграх','Everything in Lite plus an FPS test plan')]];
+ box.innerHTML='<div class="overline">PC’Nurse AI · Stripe Test</div><h2>'+tr('Тарифи для чату','Chat plans')+'</h2><p>'+tr('Тест без реальних списань. Використовуй тільки тестові картки Stripe. Тариф діє в цьому браузері й не видає ключ до програми.','No real charges. Use Stripe test cards only. Plans apply in this browser and do not issue software keys.')+'</p><div class="nPlans">'+plans.map(([id,name,cost,count,info])=>'<article><strong>'+name+'</strong><h3>$'+cost+' <small>USD / '+tr('міс.','mo')+'</small></h3><b>'+count+'</b><p>'+info+'</p><button data-nplan="'+id+'">'+(id==='free'||nursePlan===id?tr('Відкрити чат','Open chat'):tr('Тестувати ','Try ')+name)+' '+icon('arrow')+'</button></article>').join('')+'</div><small>'+tr('Ліміт на IP-адресу. Спільний ліміт сайту — 40 запитів на добу, до 4 за хвилину з однієї адреси. Відлік з 00:00 UTC.','Limits per IP. Shared site cap of 40 requests per day, up to 4 per minute per IP. Resets at 00:00 UTC.')+'</small><p id="planMsg" role="status"></p>';
+ box.onclick=async e=>{
+ const b=e.target.closest('[data-nplan]');if(!b)return;
+ const plan=b.dataset.nplan;
+ if(plan==='free'||plan===nursePlan){showTool(9);return}
+ const msg=$('#planMsg');b.disabled=true;
+ try{
+ const secret=Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');
+ const v=await nursePost('checkout',{plan,secret});
+ if(!v.url.startsWith('https://checkout.stripe.com/'))throw Error();
+ localStorage.nursePending=JSON.stringify({id:v.id,secret});
+ location.assign(v.url)
+ }catch{msg.textContent=tr('Тестовий платіж поки недоступний. Безкоштовний чат працює окремо.','Test checkout is unavailable. You can still use free chat.');b.disabled=false}
+ };
+}
+async function checkNursePlan(){
+ const returned=location.hash==='#verified';
+ try{
+ const badge=returned?JSON.parse(localStorage.nursePending||'null'):nurseBadge;
+ if(!badge){
+ const {enabled}=await nursePost('status',{});
+ if(!enabled){
+  const disabled=()=>{for(const button of document.querySelectorAll('[data-nplan=lite],[data-nplan=pro]')){button.disabled=true;button.textContent=tr('Очікує підключення Stripe','Stripe setup pending')}};
+  disabled();$('#lang').addEventListener('click',disabled)
+ }
+ return
+ }
+ const result=await nursePost('status',{badge});
+ if(result.plan==='free'&&returned)throw Error();
+ nursePlan=result.plan;nurseBadge=nursePlan==='free'?null:badge;
+ localStorage.nurseTest=JSON.stringify(nurseBadge);
+ drawPlans();if(returned){localStorage.removeItem('nursePending');location.replace('#plans');$('#planMsg').textContent=tr('Тестовий тариф активовано','Test plan activated')}
+ }catch{nurseBadge=null;$('#planMsg').textContent=tr('Не вдалося підтвердити тариф. Онови сторінку.','Could not verify plan. Reload the page.')}
+}
+function startChat(){
+ const samples=[tr('Чому падає FPS у CS2?','Why does FPS drop in CS2?'),tr('Wi-Fi зникає після сну','Wi-Fi drops after sleep'),tr('Помилка GitHub 401','GitHub error 401')];
+ mainTool.innerHTML='<div id="nChat"><small>Cloudflare Workers AI · '+nursePlan.toUpperCase()+'</small><p>'+tr('Cloudflare отримає твоє запитання й до двох попередніх пар повідомлень. Не вводь ключі, паролі чи особисті дані. AI не бачить ПК і може помилятися.','Cloudflare receives your question and up to two previous exchanges. Omit keys, passwords and personal details. AI cannot see your PC and may be wrong.')+'</p><div id="nTalk" role="log" aria-live="polite"></div><div class="nRow" id="nHints">'+samples.map(s=>'<button>'+s+'</button>').join('')+'</div><form id="nForm"><textarea required maxlength="900" rows="2" autocomplete="off" aria-label="'+tr('Запитання','Question')+'" placeholder="'+tr('Що відбувається з комп’ютером?','What’s happening with your PC?')+'"></textarea><div class="nRow"><select aria-label="'+tr('Режим','Mode')+'"><option value="chat">'+tr('Допомога','Support')+'</option><option value="report" '+(nursePlan==='free'?'disabled':'')+'>'+tr('Звіт · Lite','Report · Lite')+'</option><option value="gaming" '+(nursePlan!=='pro'?'disabled':'')+'>'+tr('Тест FPS · Pro','FPS test · Pro')+'</option></select><button class="primary" type="submit">'+tr('Надіслати','Send')+'</button></div></form><small role="status" id="nState"></small><div class="nRow"><button id="nLocal">'+tr('Локальна довідка','Local help')+'</button><button id="nClear">'+tr('Очистити чат','Clear chat')+'</button></div></div>';
+ const input=$('#nChat textarea'),talk=$('#nTalk'),state=$('#nState'),btn=$('#nForm button'),hints=$('#nHints'),mode=$('#nForm select');
+ let history=[],controller;
+ const reset=()=>{controller?.abort();controller=null;history=[];talk.replaceChildren();input.value='';state.textContent='';hints.hidden=false;ready()};
+ function ready(){input.disabled=mode.disabled=false;btn.textContent=tr('Надіслати','Send')}
+ portal.addEventListener('close',reset,{once:true});
+ $('#nClear').onclick=reset;
+ $('#nLocal').onclick=()=>{portal.removeEventListener('close',reset);const q=input.value||history.at(-2)||'';reset();support(true);$('#question input').value=q;$('#question').requestSubmit();const back=document.createElement('button');back.textContent=tr('До чату','Back to chat');back.onclick=startChat;mainTool.prepend(back)};
+ hints.onclick=e=>{if(e.target.matches('button')){input.value=e.target.textContent;input.focus()}};
+ input.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();input.form.requestSubmit()}};
+ function line(value,who){const p=document.createElement('div');p.className=who;p.textContent=value;talk.append(p);talk.scrollTop=p.offsetTop-talk.offsetTop;return p}
+ $('#nForm').onsubmit=async e=>{
+ e.preventDefault();if(controller){controller.abort();return}
+ const question=input.value.trim();if(!question)return;
+ if(/github_pat_|gh[pousr]_|sk[-_]|PCN-[a-z0-9]{4}|(?:\d{6}[- ]){5}|bearer\s+\S+|(?:password|пароль|token|токен|api[_ -]?key)\s*[:=]\s*\S+|[\w.+-]+@[\w.-]+\.[a-z]{2,}|[a-z]:[\\/]users[\\/][^\\/\s]+/i.test(question)){state.textContent=tr('Прибери ключі та особисті дані.','Remove keys and personal details.');return}
+ const c=controller=new AbortController(),timer=setTimeout(()=>c.abort(),45000);
+ const mine=line(question,'nMe');input.value='';hints.hidden=true;input.disabled=mode.disabled=true;btn.textContent=tr('Зупинити','Stop');state.textContent=tr('Готую відповідь…','Preparing an answer…');
+ try{
+ const {answer}=await nursePost('chat',{lang:root.lang,question,history,mode:mode.value,badge:nurseBadge},c.signal);
+ if(controller!==c||!portal.open)return;
+ line(answer.replace(/\*\*/g,''),'nAI');history=[...history,question,answer.slice(0,1500)].slice(-4);state.textContent=''
+ }catch(err){
+ if(controller!==c)return;
+ mine.remove();input.value=question;
+ state.textContent=({minute:tr('Повтори через хвилину.','Retry in a minute.'),personal:tr('Ліміт цієї мережі до 00:00 UTC вичерпано.','Network limit reached until 00:00 UTC.'),daily:tr('Сайт вичерпав ліміт до 00:00 UTC.','Site limit reached until 00:00 UTC.'),private:tr('Прибери особисті дані.','Remove private details.')})[err.message]||tr('Відповіді немає. Спробуй ще раз або відкрий локальну довідку.','No answer. Retry or use local help.')
+ }finally{clearTimeout(timer);if(controller===c){controller=null;ready();input.focus({preventScroll:true})}}
+ }
+}
+drawPlans();checkNursePlan();$('#lang').addEventListener('click',drawPlans);
+function openNurseAI(){if(location.hash==='#ai'&&!portal.open)showTool(9)}
+openNurseAI();window.addEventListener('hashchange',openNurseAI);
+
