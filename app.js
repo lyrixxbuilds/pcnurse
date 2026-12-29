@@ -48,7 +48,7 @@ $('#zip').onchange=async e=>{
  let f=e.target.files[0];if(!f)return;e.target.value='';const id=++attempt;verdict='wait';showResult();
  try{
  let result='bad';
- if([2061015,995788,1725822].includes(f.size)){
+ if([1709568,2061015,995788,1725822].includes(f.size)){
  const digest=await crypto.subtle.digest('SHA-256',await f.arrayBuffer());
  const hex=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');
  result=hashes[hex]||'bad'}
