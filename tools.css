@@ -1,0 +1,70 @@
+#toolGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#toolGrid button,.numbers{padding:22px;border:1px solid #98b9ff28;background:linear-gradient(130deg,#15223d,#10182c);border-radius:20px;gap:16px;justify-content:start;text-align:left}
+#toolGrid i:first-child{color:#7eebd9;padding:12px;background:#54d6be15;border-radius:14px;font-size:21px}
+#toolGrid button:nth-child(3n+2) i:first-child{color:#9eafff;background:#7082ff21}
+#toolGrid button:nth-child(3n) i:first-child{color:#d1aaff;background:#bb79fc1c}
+#toolGrid i:last-child{margin-left:auto;color:#90a6d4;transition:transform .25s}
+#toolGrid button:hover{transform:translateY(-4px);border-color:#8999dd}
+#toolGrid button:hover i:last-child{transform:translateX(4px)}
+#toolGrid span>*{display:block}
+#toolGrid strong{font-size:17px;line-height:1.3}
+#hub small,.numbers span,#toolMain small{font-size:13px;display:block;color:#a9bcdb;margin-top:6px}
+.numbers{display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px;padding:22px 30px;background:linear-gradient(100deg,#112e3d,#182546,#231c49)}
+.numbers strong{font-size:33px;line-height:1.1;font-variant-numeric:tabular-nums}
+.historyButtons{display:flex;gap:24px;flex-wrap:wrap;margin:18px 0;color:#92efde}
+#reloadStats,#halt{border:1px solid #94b4ef63;border-radius:11px;padding:9px 14px}
+#toolDialog{width:min(600px,94vw);max-width:94vw;max-height:86dvh;margin:auto;padding:0;color:#f5f8ff;box-shadow:0 20px 120px #0009;overflow:auto;overscroll-behavior:contain}
+#toolDialog[open]{animation:slideLab .33s ease both}
+#toolDialog::backdrop{background:#020817bd;backdrop-filter:blur(9px)}
+html:has(#toolDialog[open]){overflow:hidden}
+.toolHead{position:sticky;top:0;background:#16223af7;border-bottom:1px solid #89a2dd26;display:flex;align-items:center;justify-content:space-between;padding:16px 26px;z-index:1}
+#dismiss{font-size:25px;width:35px;height:35px;background:#ffffff12;border-radius:50%}
+#toolMain{padding:22px 26px 30px}
+#toolMain p{color:#c5d3ee;font-size:16px;margin:0 0 18px}
+#toolMain form{display:grid;gap:13px}
+#toolMain label{font-size:15px;display:grid;gap:6px}
+#toolMain :is(input:not([type=radio]),select,textarea){font:inherit;display:block;color:white;width:100%;min-width:0;background:#0a1428;border:1px solid #57678a;border-radius:13px;padding:13px}
+#toolMain textarea{min-height:130px;resize:vertical}
+#toolMain .ballot{grid-template-columns:20px 1fr auto;align-items:center;background:#ffffff0a;padding:15px;border-radius:13px;cursor:pointer}
+.ballot output,#toolMain #response{color:#8cefd7}
+#toolMain :is(#plan,#response,#answers){margin-top:18px}
+#toolMain #plan p{border-left:2px solid #60cdbc;padding:0 14px}
+#toolMain details{padding:15px 0}#toolMain summary{font-size:16px}#toolMain details p{margin:14px 0 0}
+#toolMain .primary{padding:12px 16px}
+#toolMain>a{margin-top:15px}
+#toolMain button:disabled{opacity:.5}
+.speed{width:min(304px,100%);margin:24px auto 34px;text-align:center;position:relative}
+.speed svg{display:block;width:100%;stroke:#39486b;stroke-width:12;fill:none;stroke-linecap:round}
+.speed b{position:absolute;left:0;bottom:14%;width:100%;font-size:36px}
+.speed small{position:absolute;bottom:0;left:0;width:100%}
+#green{stroke:#56e49f;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .4s}
+#results{color:#7af1d5}#toolMain .labRow{justify-content:center}
+@media(max-width:1060px){#toolGrid{grid-template-columns:repeat(2,minmax(0,1fr))}#toolGrid button{padding:17px}}
+@media(max-width:660px){#toolGrid{grid-template-columns:minmax(0,1fr)}.numbers{display:grid;grid-template-columns:1fr 1fr;padding:16px}.numbers strong{font-size:25px}#toolMain,.toolHead{padding:16px}footer{flex-wrap:wrap;gap:14px}#toolGrid button{padding:14px}#toolGrid strong{font-size:16px}}
+.author{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:32px;padding:clamp(24px,4vw,50px);border:1px solid #c4baff35;border-radius:28px;background:radial-gradient(ellipse at 5% 125%,#793c754d,transparent 55%),linear-gradient(120deg,#1c2747,#171934)}
+.instaLogo{padding:21px;border-radius:30%;width:96px;height:96px;background:radial-gradient(circle at 26% 112%,#ffce77 7%,#ed4868 38%,#b73bc3 67%,#6058e8);box-shadow:0 10px 40px #b73bc332,inset 0 2px #ffffff54;transition:transform .35s}
+.author:hover .instaLogo{transform:rotate(-6deg) scale(1.06)}
+.author h2{font-size:clamp(24px,3vw,40px);margin:9px 0 12px}
+.author p{color:#c1cce1;max-width:500px;margin:0}
+.contactLinks{display:grid;gap:18px;text-align:center}
+.contactLinks a:last-child,.igText,.igFoot{color:#cfc7ff;font-weight:600}
+.igFoot svg{width:22px;height:22px}
+.igText{margin:0 0 16px}
+footer{gap:18px;flex-wrap:wrap}
+@media(max-width:890px){.author{grid-template-columns:auto 1fr;gap:20px}.contactLinks{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center}}
+@media(max-width:560px){.author{display:flex;flex-direction:column;text-align:center}.instaLogo{width:70px;height:70px;padding:15px}.author .overline{justify-content:center}.author .overline:before{display:none}.contactLinks a.primary{font-size:14px;padding:14px}.author h2{margin-bottom:10px}}
+#shots{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+#shots button{display:block;border:1px solid #829ae04a;border-radius:19px;background:#131f38;padding:9px;text-align:left;overflow:hidden;transition:transform .25s,border-color .25s}
+#shots button:hover{transform:translateY(-4px);border-color:#78dcc9}
+#shots img,#largeShot{width:100%;height:auto;display:block;border-radius:12px}
+#shots span{display:flex;align-items:center;justify-content:space-between;font-weight:600;padding:12px 9px 5px}
+#shots small{font-size:20px;color:#79ebd5}
+#zoom{margin:auto;padding:0;max-height:96dvh;max-width:96vw;width:min(1440px,calc((96dvh - 110px)*1.778));background:#111d35;color:#fff;overflow:auto}
+#zoom[open]{animation:slideLab .25s both}
+#zoom::backdrop{background:#040817eb;backdrop-filter:blur(8px)}
+#zoom .toolHead{padding:8px 16px}#zoom h3{font-size:17px}#zoom button{font-size:24px;min-width:44px;min-height:40px;background:#ffffff0d;border-radius:10px}
+#zoom button:hover{background:#34497e}
+#stepShots{display:flex;align-items:center;justify-content:center;gap:26px;padding:6px}
+html:has(#zoom[open]){overflow:hidden}
+@media(max-width:680px){#shots{grid-template-columns:1fr}#zoom{width:96vw}}
+#toolDialog button{float:none;font-size:16px}#toolDialog #dismiss{font-size:24px}#toolDialog input[type=radio]{accent-color:#66e5d4}#toolDialog [role=status]{overflow-wrap:anywhere}
