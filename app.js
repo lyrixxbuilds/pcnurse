@@ -11,10 +11,54 @@ for(let i=0;i<12;i++)$('#arcs').insertAdjacentHTML('beforeend','<circle cx="62" 
 for(let n=0;n<42;n++)$('#waves').insertAdjacentHTML('beforeend','<path fill="none" stroke="url(#t)" stroke-opacity="'+(.1+.22*Math.sin(n/42*Math.PI))+'" stroke-width=".85" d="M-40 '+(455+n*3)+' C450 '+(770-n*6)+' 580 '+(238+12*n)+' 927 '+(490+n*2)+' S1400 '+(345+n*7)+' 1690 '+(140+n*6)+'"/>');
 function demo(){document.querySelectorAll('#tabs button').forEach((e,i)=>e.setAttribute('aria-pressed',i===tab));$('#explain').textContent=messages[tab][+en];$('#chart').innerHTML=names[tab]+'<strong style="color:'+colors[tab]+'">'+values[tab]+'%</strong>'+graph(tab,'detail')}
 names.forEach((n,i)=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>{tab=i;demo()};$('#tabs').append(b)});
-function display(){root.lang=en?'en':'uk';$('#lang span').textContent=en?'EN':'UA';document.title=en?'PC’Nurse — Windows monitoring and diagnostics':'PC’Nurse — моніторинг та діагностика Windows';document.querySelectorAll('[data-en]').forEach(e=>{e.dataset.uk??=e.textContent;e.textContent=en?e.dataset.en:e.dataset.uk});$('#motion').textContent=still?(en?'Enable animations':'Увімкнути анімації'):(en?'Reduce motion':'Зменшити рух');root.classList.toggle('still',still);root.classList.toggle('moving',!still);$('#window').style.transform='';demo();document.querySelectorAll('.get').forEach(a=>{a.setAttribute('aria-label',en?'Download PC’Nurse':'Завантажити PC’Nurse');if(access)a.href=access+'/?lang='+root.lang;else a.onclick=e=>{e.preventDefault();$('#notice').showModal()}})}
+function display(){root.lang=en?'en':'uk';$('#lang span').textContent=en?'EN':'UA';document.title=en?'PC’Nurse — Windows monitoring and diagnostics':'PC’Nurse — моніторинг та діагностика Windows';document.querySelectorAll('[data-en]').forEach(e=>{e.dataset.uk??=e.textContent;e.textContent=en?e.dataset.en:e.dataset.uk});$('#motion').textContent=still?(en?'Enable animations':'Увімкнути анімації'):(en?'Reduce motion':'Зменшити рух');root.classList.toggle('still',still);root.classList.toggle('moving',!still);$('#window').style.transform='';demo();document.querySelectorAll('.get').forEach(a=>{if(access)a.href=access+'/?lang='+root.lang+(a.dataset.package?'&package=update':'');else a.onclick=e=>{e.preventDefault();$('#notice').showModal()}})}
 const access='https://pcnurse-access.pcnurse-access.workers.dev';try{en=localStorage.lang==='en';if(localStorage.still)still=localStorage.still==='true'}catch{}display();
-$('#lang').onclick=()=>{en=!en;display();try{localStorage.lang=root.lang}catch{}};$('#motion').onclick=()=>{still=!still;display();try{localStorage.still=still}catch{}};
+$('#lang').onclick=()=>{en=!en;display();renderHud();showResult();try{localStorage.lang=root.lang}catch{}};$('#motion').onclick=()=>{still=!still;display();try{localStorage.still=still}catch{}};
 $('#burger').onclick=()=>$('#burger').setAttribute('aria-expanded',$('#menu').classList.toggle('open'));$('#menu').onclick=()=>{$('#menu').classList.remove('open');$('#burger').setAttribute('aria-expanded',false)};
 $('#visual').onpointermove=e=>{if(still||e.pointerType!=='mouse')return;let r=e.currentTarget.getBoundingClientRect();$('#window').style.transform='rotateY('+((e.clientX-r.left)/r.width*10-8)+'deg) rotateX('+(7-(e.clientY-r.top)/r.height*10)+'deg)'};
 $('#visual').onpointerleave=()=>$('#window').style.transform='';
 const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('reveal');io.unobserve(e.target)}}));document.querySelectorAll('.block').forEach(e=>io.observe(e));
+const metrics=['FPS','GPU','CPU','RAM','VRAM','°C'], picked=[true,true,true,true,false,false];
+let right=false, verdict='', attempt=0;
+const pic=(name,x,y,r)=>'<'+name+' cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#c9dcff" opacity=".6"/>';
+$('#stars').innerHTML=Array.from({length:80},(_,i)=>pic('circle',i*199%720,i*i*97%140,.35+(i%6)*.13)).join('');
+$('#pines').innerHTML=Array.from({length:100},(_,i)=>{
+ const d=i*47%315,h=(d+18)*(.08+.23*(i%7)/6);
+ return '<path transform="translate('+(367+(i%2?d:-d))+' '+(247-d*.15)+') scale('+h/100+')" fill="#11142d" d="M0 -100L-14 -61H-9L-21 -31H-14L-26 0H26L14 -31H21L9 -61H14Z"/>';
+}).join('');
+function renderHud(){
+ const data=['186','92%','46%','9.8 GB','5.3 GB','68 °C'];
+ $('#hud').innerHTML=metrics.map((m,i)=>picked[i]?'<div><span>'+ (i===5?'GPU':m)+'</span>'+data[i]+'</div>':'').join('');
+ $('#hud').classList.toggle('right',right);
+ $('#hud').style.background='rgb(6 12 28 / '+$('#alpha').value+'%)';
+ $('#opacity').textContent=$('#alpha').value+'%';
+ document.querySelectorAll('#picks button').forEach((b,i)=>{b.setAttribute('aria-pressed',picked[i]);b.disabled=picked[i]&&picked.filter(Boolean).length===1});
+ document.querySelectorAll('#pos button').forEach((b,i)=>b.setAttribute('aria-pressed',i===+right));
+}
+metrics.forEach((m,i)=>{let b=document.createElement('button');b.textContent=m;b.onclick=()=>{picked[i]=!picked[i];renderHud()};$('#picks').append(b)});
+document.querySelectorAll('#pos button').forEach((b,i)=>b.onclick=()=>{right=!!i;renderHud()});
+$('#alpha').oninput=renderHud;renderHud();
+const hashes={'a9788af22471875fbc4a8bbd1131f8ef1de9736322cf343032ddcee7ded3e33f':'setup','0ece82e6e297a9c5d9acd7872b93051938baec741583d2e897fe0f7e783af12d':'update'};
+function showResult(){
+ const result={setup:['✓ Інсталятор 4.2.3 збігається','✓ Installer 4.2.3 matches'],update:['✓ Оновлення 4.2.3 збігається','✓ Update 4.2.3 matches'],bad:['Файл не збігається з жодним ZIP версії 4.2.3. Перевір версію та джерело перед запуском.','No match for either 4.2.3 archive. Check the version and source before running it.'],error:['Не вдалося перевірити файл. Спробуй сучасний браузер через HTTPS.','Could not verify the file. Try a modern browser over HTTPS.'],wait:['Перевіряю…','Checking…']};
+ $('#match').textContent=result[verdict]?.[+en]||'';$('#match').classList.toggle('warn',['bad','error'].includes(verdict));
+}
+$('#choose').onclick=()=>$('#zip').click();
+$('#zip').onchange=async e=>{
+ let f=e.target.files[0];if(!f)return;e.target.value='';const id=++attempt;verdict='wait';showResult();
+ try{
+ let result='bad';
+ if([2061015,995788].includes(f.size)){
+ const digest=await crypto.subtle.digest('SHA-256',await f.arrayBuffer());
+ const hex=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');
+ result=hashes[hex]||'bad'}
+ if(id===attempt)verdict=result;
+ }catch{if(id===attempt)verdict='error'}showResult();
+};
+function nameNavigation(){
+ $('#burger').setAttribute('aria-label',en?'Menu':'Меню');
+ $('.tools .small').setAttribute('aria-label',en?'Downloads':'Завантаження');
+ $('#lang').setAttribute('aria-label',en?'Українська':'Switch language');
+}
+nameNavigation();
+$('#lang').addEventListener('click',nameNavigation);

@@ -3,18 +3,18 @@
 <meta name="theme-color" content="#080c19"><meta name="referrer" content="no-referrer">
 <title>PC’Nurse — моніторинг та діагностика Windows</title>
 <meta name="description" content="Температури, FPS, драйвери й діагностика Windows в одній програмі PC’Nurse.">
-<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css"><script src="app.js" defer></script></head>
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css?v=423"><script src="app.js?v=423" defer></script></head>
 <body><header><div class="wrap nav"><a class="brand" href="#top"><img src="logo.svg" alt="" width="38" height="38">PC’Nurse</a>
-<nav id="menu"><a href="#features" data-en="Features">Можливості</a><a href="#preview" data-en="Preview">Демонстрація</a><a href="#updates" data-en="Updates">Оновлення</a><a href="#faq">FAQ</a></nav>
-<div class="tools"><button id="lang" aria-label="Switch language"><i data-i="globe"></i><span>UA</span><i data-i="down"></i></button><a class="small get" href="#access"><i data-i="download"></i><span data-en="Download">Завантажити</span></a><button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню"><i data-i="menu"></i></button></div></div></header>
+<nav id="menu"><a href="#features" data-en="Features">Можливості</a><a href="#preview" data-en="Preview">Демонстрація</a><a href="#studio" data-en="Overlay">Оверлей</a><a href="#updates" data-en="Downloads">Завантаження</a><a href="#faq">FAQ</a></nav>
+<div class="tools"><button id="lang" aria-label="Switch language"><i data-i="globe"></i><span>UA</span><i data-i="down"></i></button><a class="small" href="#updates"><i data-i="download"></i><span data-en="Download">Завантажити</span></a><button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню"><i data-i="menu"></i></button></div></div></header>
 <main id="top"><div class="sky"><svg id="waves" viewBox="0 0 1600 690" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="t"><stop stop-color="#20dcca"/><stop offset=".45" stop-color="#487bf1"/><stop offset="1" stop-color="#a26bff"/></linearGradient></defs></svg></div>
 <section class="wrap hero">
-<div class="copy"><a href="#updates" class="pill"><b></b><span data-en="New version">Нова версія</span> <strong>4.2.2</strong><i data-i="arrow"></i></a>
+<div class="copy"><a href="#updates" class="pill"><b></b><span data-en="New version">Нова версія</span> <strong>4.2.3</strong><i data-i="arrow"></i></a>
 <h1><span data-en="Your PC,">Твій ПК</span><br><em data-en="in control.">під контролем.</em></h1>
 <p data-en="Monitor temperatures, track FPS and diagnose Windows issues. PC’Nurse shows what’s slowing you down and what to do next.">Стеж за температурою, FPS і станом Windows. PC’Nurse покаже, що сповільнює комп’ютер і як це виправити.</p>
-<div class="actions"><a class="primary get" href="#access"><i data-i="download"></i><span data-en="Download PC’Nurse">Завантажити PC’Nurse</span></a><a class="secondary" href="#preview"><i data-i="play"></i><span data-en="View demo">Демо</span></a></div>
+<div class="actions"><a class="primary" href="#updates"><i data-i="download"></i><span data-en="Download PC’Nurse">Завантажити PC’Nurse</span></a><a class="secondary" href="#preview"><i data-i="play"></i><span data-en="View demo">Демо</span></a></div>
 <div class="req"><i data-i="win"></i> Windows 10 / 11 <span>·</span> x64 <span>·</span> <i data-i="key"></i><span data-en="Access key required">Доступ за ключем</span></div></div>
-<div class="visual" id="visual"><div id="window"><div class="titlebar"><img src="logo.svg" width="23" height="23" alt="">PC’Nurse <small>4.2.2</small><div class="windowIcons">—　 □　 ×</div></div>
+<div class="visual" id="visual"><div id="window"><div class="titlebar"><img src="logo.svg" width="23" height="23" alt="">PC’Nurse <small>4.2.3</small><div class="windowIcons">—　 □　 ×</div></div>
 <div class="dash"><aside aria-hidden="true"><i data-i="dashboard"></i><i data-i="pulse"></i><i data-i="cpu"></i><i data-i="game"></i><i data-i="disk"></i><i data-i="gear"></i></aside>
 <div class="dashbody"><div class="overview"><strong data-en="Overview">Огляд</strong><span class="live"><b></b><span data-en="Demo">Демо</span></span></div>
 <div class="health"><div class="gauge"><svg viewBox="0 0 124 124" aria-hidden="true"><circle cx="62" cy="62" r="53" fill="none" stroke="#34415d" stroke-width="10"/><g id="arcs"></g></svg><strong>96<small>%</small></strong></div>
@@ -28,12 +28,48 @@
 </div></section>
 <section class="wrap block" id="preview"><div class="overline" data-en="Interactive demo">Інтерактивна демонстрація</div><h2 data-en="Explore PC’Nurse">Спробуй PC’Nurse</h2>
 <div class="demo"><div><div id="tabs"></div><p id="explain"></p><small data-en="Simulated data. The site does not scan your computer.">Дані для прикладу. Сайт не сканує твій комп’ютер.</small></div><div id="chart"></div></div></section>
-<section id="updates" class="wrap block"><div class="overline" data-en="Updates">Оновлення</div><h2 data-en="What’s new in 4.2.2">Що нового у 4.2.2</h2>
-<div class="release"><i data-i="download"></i><div><h3 data-en="A queue for driver updates">Черга оновлень драйверів</h3><p data-en="Add drivers without restarting the app. Follow each installation, refresh the list and review session results. Choose whether to create a restore point for the queue.">Додавай драйвери без перезапуску програми. Стеж за встановленням, оновлюй список і переглядай результати за сеанс. Сам вирішуй, чи створювати точку відновлення перед чергою.</p></div><a href="#access" class="primary get"><i data-i="key"></i><span data-en="Enter key">Ввести ключ</span></a></div></section>
+<section class="wrap block" id="studio">
+<div class="overline" data-en="Overlay studio">Конструктор оверлею</div>
+<h2 data-en="Your game, your metrics">Збери свій ігровий оверлей</h2>
+<div class="studio">
+<div class="scene" aria-hidden="true">
+<svg viewBox="0 0 720 408" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#11173e"/><stop offset=".42" stop-color="#6759b5"/><stop offset=".63" stop-color="#f59295"/><stop offset="1" stop-color="#112344"/></linearGradient>
+<linearGradient id="sunset" x2="0" y2="1"><stop stop-color="#fff6cd"/><stop offset="1" stop-color="#ffae86"/></linearGradient>
+<linearGradient id="asphalt" x2="0" y2="1"><stop stop-color="#605584"/><stop offset="1" stop-color="#0a1026"/></linearGradient>
+<filter id="haze"><feGaussianBlur stdDeviation="19"/></filter>
+</defs>
+<path fill="url(#dusk)" d="M0 0H720V408H0Z"/>
+<g id="stars"></g>
+<circle fill="#ffb388" opacity=".6" filter="url(#haze)" cx="466" cy="190" r="87"/>
+<circle fill="url(#sunset)" cx="466" cy="190" r="62"/>
+<path fill="#6b5898" d="M0 100L176 188 244 151 321 196 360 179 395 211 429 191 464 200 513 172 571 200 720 104V290H0Z"/>
+<path fill="#413e79" d="M0 162L135 120 220 199 255 186 350 228 413 205 462 228 540 195 562 170 605 184 720 106V290H0Z"/>
+<path fill="#252552" d="M0 95L130 180 198 187 310 236 405 240 538 219 641 153 720 131V300H0Z"/>
+<path fill="#11142d" d="M0 169L168 236 367 249 553 231 720 178V408H0Z"/>
+<path fill="url(#asphalt)" d="M337 248H398L720 382V408H0V392Z"/>
+<path stroke="#e295c5" stroke-width="3" d="M0 399L344 248M712 400L391 248"/>
+<path stroke="#978bbe" stroke-width="2" d="M210 408L357 248M531 408L380 248"/>
+<path class="lanes" stroke="#f9e2ca" stroke-width="5" stroke-dasharray="28 30" d="M367 408V251"/>
+<g id="pines"></g></svg>
+<div id="hud"></div><span class="sample" data-en="Simulated gameplay">Імітація гри</span></div>
+<div class="tune"><h3 data-en="What should stay in view?">Що показувати в грі?</h3>
+<div id="picks"></div>
+<label for="alpha"><span data-en="Background opacity">Непрозорість фону</span><output id="opacity"></output></label>
+<input type="range" id="alpha" min="10" max="100" step="5" value="70">
+<div id="pos"><button aria-pressed="true" data-en="Top left">Ліворуч</button><button aria-pressed="false" data-en="Top right">Праворуч</button></div>
+<p data-en="Demo values only. To recreate your layout, open Overlay → Metrics in PC’Nurse.">Показники для прикладу. Повтори ці налаштування в PC’Nurse → Оверлей → Показники.</p></div></div></section>
+<section id="updates" class="wrap block"><div class="overline" data-en="Release 4.2.3">Версія 4.2.3</div><h2 data-en="Get PC’Nurse for Windows">Завантаж PC’Nurse для Windows</h2>
+<p class="news" data-en="New in 4.2.3 — internet speed test, fan readings on supported devices, BitLocker controls and a catalog of 123 apps.">У 4.2.3 з’явилися тест швидкості інтернету, показники вентиляторів на сумісних пристроях, керування BitLocker і каталог зі 123 програм.</p>
+<div class="packages">
+<article><div class="tagline"><i data-i="win"></i>Windows 10 / 11 · x64</div><h3 data-en="First install">Перше встановлення</h3><p data-en="Extract the archive. Run PCNurse-Setup.exe or open Portable to try the app without installing it.">Розпакуй архів. Запусти PCNurse-Setup.exe або відкрий Portable, щоб спробувати програму без встановлення.</p><a class="primary get" href="#access"><i data-i="download"></i><span data-en="Installer · 1.97 MiB">Інсталятор · 1,97 МіБ</span></a></article>
+<article><div class="tagline"><i data-i="shield"></i><span data-en="Signed update">Підписане оновлення</span></div><h3 data-en="Already using PC’Nurse?">Уже маєш PC’Nurse?</h3><p data-en="Open Updates → From file, then select PCNurse-Update.zip without extracting it. This also works if GitHub returns 401.">У програмі відкрий «Оновлення» → «З файлу» й вибери PCNurse-Update.zip без розпакування. Цей спосіб працює і при помилці GitHub 401.</p><a class="primary get" data-package="update" href="#access"><i data-i="download"></i><span data-en="Update · 0.95 MiB">Оновлення · 0,95 МіБ</span></a></article></div>
+<div class="proof"><i data-i="key"></i><div><h3 data-en="Check your ZIP">Перевір свій ZIP</h3><p id="hint" data-en="Compare your file with the 4.2.3 release using SHA-256. Your file stays on this device.">Браузер звірить файл із випуском 4.2.3 за SHA-256. Файл залишиться на твоєму пристрої.</p><strong id="match" role="status"></strong></div><button id="choose" data-en="Choose ZIP">Вибрати ZIP</button><input type="file" id="zip" accept=".zip" hidden></div></section>
 <section class="wrap block" id="faq"><div class="overline">FAQ</div><h2 data-en="Frequently asked questions">Часті запитання</h2>
 <details><summary data-en="How do I get a key?">Як отримати ключ?</summary><p data-en="The developer, lyrixx, issues keys personally. Select Download and enter your key on the secure download page. You do not need a GitHub account.">Ключі особисто видає автор програми lyrixx. Натисни «Завантажити» й введи свій ключ на захищеній сторінці. Обліковий запис GitHub не потрібен.</p></details>
 <details><summary data-en="What are the system requirements?">Які системні вимоги?</summary><p data-en="Windows 10 or 11 x64 with .NET Framework 4.8. Sensor support depends on hardware and drivers. Live FPS requires a compatible PresentMon CLI.">Windows 10 або 11 x64 та .NET Framework 4.8. Доступність датчиків залежить від обладнання й драйверів. Для FPS потрібна сумісна консольна версія PresentMon.</p></details>
 <details><summary data-en="How do I install the app?">Як встановити програму?</summary><p data-en="Extract the ZIP and run PCNurse-Setup.exe, or open the Portable folder. The installer does not have a Windows publisher signature. Keep Windows security on.">Розпакуй ZIP і запусти PCNurse-Setup.exe або відкрий папку Portable. Інсталятор не має підпису видавця Windows. Залиш захист Windows увімкненим.</p></details>
-<details><summary data-en="Is the download key a GitHub token?">Чи підходить ключ сайту для GitHub?</summary><p data-en="The site key only unlocks the installer. In-app updates still use separate GitHub authorization or a signed local update ZIP. Never enter a GitHub token on this site.">Ключ сайту відкриває лише інсталятор. Для оновлення в програмі потрібен окремий доступ GitHub або підписаний ZIP оновлення. Не вводь токен GitHub на сайті.</p></details></section>
-</main><footer class="wrap"><a href="#top" class="brand"><img src="logo.svg" width="28" height="28" alt="">PC’Nurse</a><small>© lyrixx</small><button id="motion"></button></footer>
+<details><summary data-en="Is the download key a GitHub token?">Чи підходить ключ сайту для GitHub?</summary><p data-en="The site key unlocks the installer and update ZIP. In-app updates still use separate GitHub authorization or a signed local update ZIP. Never enter a GitHub token on this site.">Ключ сайту відкриває інсталятор і ZIP оновлення. Для оновлення в програмі потрібен окремий доступ GitHub або підписаний ZIP оновлення. Не вводь токен GitHub на сайті.</p></details></section>
+</main><footer class="wrap"><a href="#top" class="brand"><img src="logo.svg" width="28" height="28" alt="">PC’Nurse</a><small>© lyrixxbuilds</small><button id="motion"></button></footer>
 <dialog id="notice"><form method="dialog"><button aria-label="Close">×</button></form><h3 data-en="Downloads are temporarily unavailable">Завантаження тимчасово недоступне</h3><p data-en="The developer is connecting the secure download service. Please try again later.">Автор підключає захищений сервіс завантажень. Спробуй трохи згодом.</p></dialog></body></html>
